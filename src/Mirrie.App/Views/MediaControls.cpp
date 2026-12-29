@@ -1,16 +1,12 @@
 #include "pch.h"
 #include "Views/MediaControls.h"
 
-#include <shcore.h>
-#include <shlwapi.h>
 #include <systemmediatransportcontrolsinterop.h>
 
 #include <winrt/Windows.Storage.Streams.h>
 
 #include "Slipway/Composition/UiThread.h"
-
-#pragma comment(lib, "shcore.lib")
-#pragma comment(lib, "shlwapi.lib")
+#include "Slipway/Themes/PictureBitmap.h"
 
 namespace mirrie
 {
@@ -35,18 +31,8 @@ SystemMediaTransportControls ControlsOf(HWND window)
 
 Streams::RandomAccessStreamReference CreatePicture(const std::vector<char>& file)
 {
-    if (file.empty())
-    {
-        return nullptr;
-    }
-    winrt::com_ptr<IStream> bytes;
-    bytes.attach(
-        SHCreateMemStream(reinterpret_cast<const BYTE*>(file.data()), static_cast<UINT>(file.size())));
-    THROW_IF_NULL_ALLOC(bytes.get());
-    Streams::IRandomAccessStream stream{nullptr};
-    winrt::check_hresult(CreateRandomAccessStreamOverStream(
-        bytes.get(), BSOS_DEFAULT, winrt::guid_of<Streams::IRandomAccessStream>(), winrt::put_abi(stream)));
-    return Streams::RandomAccessStreamReference::CreateFromStream(stream);
+    return file.empty() ? nullptr
+                        : Streams::RandomAccessStreamReference::CreateFromStream(slipway::StreamOf(file));
 }
 
 } // namespace
