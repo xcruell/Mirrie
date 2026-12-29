@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A4C1D7E2-5B38-4F6A-9E0D-7C2B8F1A3E03}</ProjectGuid>
+    <RootNamespace>Mirrie.Visuals</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(SlipwayFolder)Cpp.Common.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);$(RepoRoot)src\Mirrie.Core;$(SlipwayFolder)src;$(IntDir)Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- The tests calculate minutes of music and pictures. AddressSanitizer works with optimized code as well. -->
+      <Optimization Condition="'$(UseAsan)' == 'true'">MaxSpeed</Optimization>
+    </ClCompile>
+    <FxCompile>
+      <ShaderModel>5.0</ShaderModel>
+      <ShaderType>Compute</ShaderType>
+      <EntryPointName>main</EntryPointName>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <DisableOptimizations>false</DisableOptimizations>
+      <EnableDebuggingInformation>false</EnableDebuggingInformation>
+      <AdditionalIncludeDirectories>$(RepoRoot)shaders</AdditionalIncludeDirectories>
+      <ObjectFileOutput />
+      <HeaderFileOutput>$(IntDir)Shaders\%(Filename).h</HeaderFileOutput>
+      <VariableName>%(Filename)Code</VariableName>
+      <AdditionalOptions>/O3 %(AdditionalOptions)</AdditionalOptions>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.ImplementationLibrary" Version="1.0.260126.7" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="**\*.h" />
+    <ClCompile Include="**\*.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(RepoRoot)shaders\**\*.hlsli" />
+    <!-- Everything draws with compute shaders, apart from the last step onto the screen. -->
+    <FxCompile Include="$(RepoRoot)shaders\**\*.hlsl" />
+    <FxCompile Update="$(RepoRoot)shaders\PresentVertex.hlsl"><ShaderType>Vertex</ShaderType></FxCompile>
+    <FxCompile Update="$(RepoRoot)shaders\PresentPixel.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Update="$(RepoRoot)shaders\ParticleVertex.hlsl"><ShaderType>Vertex</ShaderType></FxCompile>
+    <FxCompile Update="$(RepoRoot)shaders\ParticlePixel.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(RepoRoot)src\Mirrie.Core\Mirrie.Core.vcxproj">
+      <Project>{A4C1D7E2-5B38-4F6A-9E0D-7C2B8F1A3E01}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

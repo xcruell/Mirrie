@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A4C1D7E2-5B38-4F6A-9E0D-7C2B8F1A3E05}</ProjectGuid>
+    <RootNamespace>Mirrie</RootNamespace>
+    <TargetName>Mirrie</TargetName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <AppContainerApplication>false</AppContainerApplication>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <!-- No MSIX package: the program starts directly from its folder and brings the Windows App SDK along. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <AppxPackage>false</AppxPackage>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup>
+    <!-- Only from here on is $(IntDir) known (Directory.Build.props). Keeps generated code out of src. -->
+    <GeneratedFilesDir>$(IntDir)Generated Files\</GeneratedFilesDir>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(SlipwayFolder)Cpp.Common.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);$(GeneratedFilesDir)Views;$(RepoRoot)src\Mirrie.Core;$(RepoRoot)src\Mirrie.Audio;$(RepoRoot)src\Mirrie.Visuals;$(RepoRoot)src\Mirrie.Video;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>avrt.lib;mf.lib;mfplat.lib;mfreadwrite.lib;mfuuid.lib;propsys.lib;d3d11.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
+    <PackageReference Include="Microsoft.Windows.CppWinRT" Version="3.0.260818.1" />
+    <PackageReference Include="Microsoft.Windows.ImplementationLibrary" Version="1.0.260126.7" />
+  </ItemGroup>
+  <Import Project="$(SlipwayFolder)src\Slipway\Slipway.vcxitems" />
+  <ItemGroup>
+    <ProjectReference Include="..\Mirrie.Video\Mirrie.Video.vcxproj">
+      <Project>{A4C1D7E2-5B38-4F6A-9E0D-7C2B8F1A3E0A}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Mirrie.Audio\Mirrie.Audio.vcxproj">
+      <Project>{A4C1D7E2-5B38-4F6A-9E0D-7C2B8F1A3E02}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Mirrie.Visuals\Mirrie.Visuals.vcxproj">
+      <Project>{A4C1D7E2-5B38-4F6A-9E0D-7C2B8F1A3E03}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Mirrie.Core\Mirrie.Core.vcxproj">
+      <Project>{A4C1D7E2-5B38-4F6A-9E0D-7C2B8F1A3E01}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+    <ResourceCompile Include="Mirrie.rc" />
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="Themes\Stage.xaml" />
+    <Page Include="Views\MainWindow.xaml" />
+    <Midl Include="Views\MainWindow.idl" />
+    <ClInclude Include="App.xaml.h"><DependentUpon>App.xaml</DependentUpon></ClInclude>
+    <ClInclude Include="Views\MainWindow.xaml.h"><DependentUpon>Views\MainWindow.xaml</DependentUpon></ClInclude>
+    <ClInclude Include="**\*.h" Exclude="**\*.xaml.h" />
+    <ClCompile Include="pch.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+    <ClCompile Include="App.xaml.cpp"><DependentUpon>App.xaml</DependentUpon></ClCompile>
+    <ClCompile Include="Views\MainWindow.xaml.cpp"><DependentUpon>Views\MainWindow.xaml</DependentUpon></ClCompile>
+    <ClCompile Include="**\*.cpp" Exclude="**\*.xaml.cpp;pch.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Only the icons that Themes\Icons.h names, apart from those that Slipway copies itself. -->
+    <CopyFileToFolders Include="$(RepoRoot)assets\icons\app\mirrie.svg"><DestinationFolders>$(OutDir)icons\app</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(RepoRoot)assets\icons\custom\*.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\arrow-left.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\arrow-right.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\pause.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\play.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\search.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\speaker.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\speaker-off.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\record.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\custom\record-stop.svg"><DestinationFolders>$(OutDir)icons\custom</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\fluent-color\arrow-square-down.svg"><DestinationFolders>$(OutDir)icons\fluent-color</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(RepoRoot)assets\icons\file-types\*.ico"><DestinationFolders>$(OutDir)icons\file-types</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\fluent-color\design-ideas.svg"><DestinationFolders>$(OutDir)icons\fluent-color</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\fluent-color\planet.svg"><DestinationFolders>$(OutDir)icons\fluent-color</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(SlipwayAssets)icons\fluent-color\star.svg"><DestinationFolders>$(OutDir)icons\fluent-color</DestinationFolders></CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="$(RepoRoot)LICENSE"><DestinationFolders>$(OutDir)licenses</DestinationFolders></CopyFileToFolders>
+    <CopyFileToFolders Include="$(RepoRoot)THIRD-PARTY-NOTICES.md"><DestinationFolders>$(OutDir)licenses</DestinationFolders></CopyFileToFolders>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

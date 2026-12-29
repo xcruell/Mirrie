@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Mirrie.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:slipway="using:Slipway"
+    Title="Mirrie">
+    <Grid
+        x:Name="WindowSurface"
+        AllowDrop="True"
+        Background="{ThemeResource Window}"
+        KeyboardAcceleratorPlacementMode="Hidden">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <!-- Belongs to slipway::DesktopGlass. -->
+        <Canvas
+            x:Name="DesktopLayer"
+            Grid.RowSpan="2"
+            IsHitTestVisible="False"
+            Visibility="Collapsed" />
+        <Border
+            Grid.RowSpan="2"
+            Background="{ThemeResource WindowGlow}"
+            IsHitTestVisible="False" />
+        <Border
+            x:Name="PaneSurface"
+            Grid.Row="1"
+            Margin="{StaticResource StageMargin}"
+            Background="{ThemeResource Pane}"
+            CornerRadius="{StaticResource SurfaceRadius}" />
+        <Border
+            Grid.RowSpan="2"
+            Background="{ThemeResource CornerGlow}"
+            IsHitTestVisible="False" />
+        <Border x:Name="ImageLayer" IsHitTestVisible="False" />
+        <!-- Reaches to all edges of the window. Everything below lies on it. -->
+        <Border x:Name="PictureHost" Grid.RowSpan="2" />
+        <Border x:Name="TitlePlate" Background="{ThemeResource PopupGlass}" />
+        <slipway:WindowTitleBar x:Name="TitleBarView">
+            <slipway:WindowTitleBar.Tools>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="MenuButton" Style="{StaticResource ToolbarButtonStyle}" />
+                    <Button x:Name="SettingsButton" Style="{StaticResource ToolbarButtonStyle}" />
+                </StackPanel>
+            </slipway:WindowTitleBar.Tools>
+        </slipway:WindowTitleBar>
+        <Border
+            x:Name="ControlHost"
+            Grid.Row="1"
+            Margin="{StaticResource ControlBarMargin}"
+            VerticalAlignment="Bottom" />
+        <Border
+            x:Name="PageHost"
+            Grid.Row="1"
+            Margin="{StaticResource StageMargin}"
+            CornerRadius="{StaticResource SurfaceRadius}" />
+    </Grid>
+</Window>
